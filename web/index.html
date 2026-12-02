@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <meta name="description" content="Market Atlas is a private NSE scanner, chart workspace, and replay terminal.">
+  <title>Market Atlas — Personal market terminal</title>
+  <link rel="icon" href="/assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/terminal.css">
+  <link rel="stylesheet" href="/assets/atelier.css">
+  <script type="module" src="/assets/app.js?v=studio-1"></script>
+</head>
+<body data-view="studio">
+  <a class="skip" href="#content">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <button id="close-nav" class="close-nav" aria-label="Close navigation">×</button>
+      <button class="brand plain" type="button" data-view="studio" aria-label="Market Atlas home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Market Atlas</strong><small>PERSONAL TERMINAL</small></span>
+      </button>
+      <div class="side-group">
+        <p class="side-label">Markets</p><button class="nav-item" data-view="chart" type="button"><span class="nav-icon">⌁</span> Chart workspace</button>
+        <button class="nav-item active" data-view="scanner" type="button"><span class="nav-icon scan-icon" aria-hidden="true">▦</span> Market scanner</button>
+        <button class="nav-item" data-view="replay" type="button"><span class="nav-icon" aria-hidden="true">◴</span> Session replay</button>
+        <button class="nav-item" data-view="watchlist" type="button"><span class="nav-icon" aria-hidden="true">☆</span> Watchlist <span class="nav-count" id="watch-count"></span></button>
+        <button class="nav-item" data-view="options" type="button"><span class="nav-icon" aria-hidden="true">≋</span> Options chain</button>
+      </div>
+      <div class="side-group">
+        <p class="side-label">My desk</p>
+        <button class="nav-item" data-view="alerts" type="button"><span class="nav-icon" aria-hidden="true">♧</span> Alerts <span class="nav-count" id="alerts-count"></span></button>
+        <button class="nav-item" data-view="journal" type="button"><span class="nav-icon" aria-hidden="true">▤</span> Trade journal</button>
+        <button class="nav-item" data-view="assistant" type="button"><span class="nav-icon gold" aria-hidden="true">✧</span> DeepSeek assistant</button>
+        <button class="nav-item" data-view="notes" type="button"><span class="nav-icon" aria-hidden="true">▱</span> Desk notes</button>
+        <button class="nav-item" data-view="learn" type="button"><span class="nav-icon" aria-hidden="true">◫</span> Learning desk</button>
+      </div>
+      <div class="side-bottom">
+        <button class="nav-item" data-view="settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Connections</button>
+        <div class="profile"><span class="avatar" aria-hidden="true">A</span><span><strong>Personal workspace</strong><small>Saved on this device</small></span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><button class="icon button mobile-menu" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="terminal-brand" type="button" data-view="studio" aria-label="Market Atlas home"><span class="atlas-globe" aria-hidden="true"></span><strong>Market Atlas</strong></button>
+          <nav class="tabs" aria-label="Workspaces"><button type="button" data-view="chart">Chart</button><button type="button" data-view="scanner">Scanner</button><button type="button" data-view="replay">Replay</button></nav><span id="crumb-page" class="sr-only">Chart workspace</span></div>
+        <div class="top-actions">
+          <button class="button command" id="open-search" type="button"><span aria-hidden="true">⌕</span><span class="command-label">Find symbol</span><kbd>Ctrl K</kbd></button>
+          <button class="button icon theme-switch" id="theme-toggle" type="button" aria-label="Use light theme" title="Use light theme">☼</button>
+          <button class="status-pill demo" id="status-pill" data-view="settings" type="button"><i></i><span>Demo replay</span></button>
+        </div>
+      </header>
+      <main id="content" tabindex="-1">
+        <section id="atelier" class="atelier" aria-label="Market Atlas trading studio" data-scene="room">
+          <div class="at-camera" aria-hidden="true"><div class="at-shot" id="at-shot"><div class="at-camera-move"><img id="at-photo" class="at-photo" src="/assets/studio-room.webp" alt="" fetchpriority="high"><canvas id="at-drawing"></canvas></div></div></div>
+          <div class="at-shade" aria-hidden="true"></div>
+          <div class="at-dust" aria-hidden="true"></div>
+          <header class="at-header">
+            <button class="at-wordmark" type="button" data-stop="room" aria-label="Market Atlas studio overview"><span class="atlas-globe" aria-hidden="true"></span>Market Atlas</button>
+            <div class="at-head-actions"><button class="at-blueprint" type="button" id="at-blueprint" aria-pressed="false"><span aria-hidden="true">▧</span> Blueprint</button><button type="button" class="at-direct" data-view="chart">Open terminal <span aria-hidden="true">↗</span></button></div>
+          </header>
+          <div class="at-markers" aria-label="Explore room objects">
+            <button class="at-pin" data-stop="desk" type="button" aria-label="Explore the chart desk"><i aria-hidden="true">+</i><span>Chart desk</span></button>
+            <button class="at-pin" data-stop="wall" type="button" aria-label="Explore the research wall"><i aria-hidden="true">+</i><span>Research wall</span></button>
+            <button class="at-pin" data-stop="archive" type="button" aria-label="Explore the replay archive"><i aria-hidden="true">+</i><span>Replay archive</span></button>
+          </div>
+          <div class="at-copy" id="at-copy">
+            <p class="at-kicker"><i aria-hidden="true"></i><span id="at-section">Studio overview</span></p>
+            <h1 id="at-heading">The trading<br><em>studio.</em></h1>
+            <p id="at-description">A personal workspace for charting, screening and replaying the Indian equity market.</p>
+            <p class="at-readout" id="at-readout" hidden></p>
+            <button class="at-cta" id="at-enter" type="button">Explore the desk <span aria-hidden="true">↗</span></button>
+          </div>
+          <footer class="at-footer">
+            <nav class="at-stops" aria-label="Studio locations"><button data-stop="room" aria-current="step" type="button"><small>01</small> Studio</button><button data-stop="desk" type="button"><small>02</small> Desk</button><button data-stop="wall" type="button"><small>03</small> Wall</button><button data-stop="archive" type="button"><small>04</small> Archive</button></nav>
+            <div class="at-session"><span>NSE</span><strong id="at-feed">Loading session</strong></div>
+            <button class="at-motion" id="at-motion" type="button" aria-pressed="true" aria-label="Pause studio motion" title="Pause studio motion"><span aria-hidden="true">Ⅱ</span></button>
+          </footer>
+        </section>
+        <section id="market-view">
+          <div id="quote-tape" aria-label="Session quotes"></div>
+          <div class="page-heading">
+            <div><h1 id="market-title">Market scanner</h1><p id="market-subtitle">NSE cash equities <span>·</span> F&amp;O universe</p></div>
+            <div class="heading-actions">
+              <label class="session-picker"><span class="sr-only">Data session</span><select id="session-select"><option value="demo">Demo · 27 Nov 2026</option></select></label>
+              <button class="button primary" id="switch-replay" type="button"><span aria-hidden="true">▷</span> Replay session</button>
+            </div>
+          </div>
+          <div id="data-notice" class="notice hidden" role="status"></div>
+          <div class="market-grid" id="market-metrics" aria-label="Market overview">
+            <article class="panel market-metric breadth-card">
+              <div class="metric-title">Market breadth <span class="metric-icon" aria-hidden="true">◒</span></div>
+              <div class="breadth-numbers"><strong class="up" id="breadth-up">—</strong><small>advancing</small><span class="divider"></span><strong class="down" id="breadth-down">—</strong><small>declining</small></div>
+              <div class="breadth-track" aria-hidden="true"><span id="breadth-green"></span><span id="breadth-red"></span></div>
+            </article>
+            <article class="panel market-metric"><div class="metric-title">Leading sector <span class="metric-icon up" aria-hidden="true">↗</span></div><div class="metric-main" id="sector-high-name">—</div><div class="metric-sub"><strong class="up" id="sector-high-value">—</strong><span>from open</span></div></article>
+            <article class="panel market-metric"><div class="metric-title">Lagging sector <span class="metric-icon down" aria-hidden="true">↘</span></div><div class="metric-main" id="sector-low-name">—</div><div class="metric-sub"><strong class="down" id="sector-low-value">—</strong><span>from open</span></div></article>
+            <article class="panel market-metric"><div class="metric-title">Feed coverage <span class="metric-icon gold" aria-hidden="true">◉</span></div><div class="metric-main numeric" id="coverage-value">—</div><div class="metric-sub"><span class="small-dot" aria-hidden="true"></span><span id="coverage-caption">Closed minute candles</span></div></article>
+          </div>
+          <div class="terminal-grid">
+            <section class="panel scanner-panel" aria-labelledby="board-heading">
+              <div class="panel-heading"><div><h2 id="board-heading">Ranked scanner</h2><p id="board-caption">Strength relative to normal range</p></div><button class="icon button subtle" type="button" id="board-help" aria-label="How rankings work">ⓘ</button></div>
+              <div class="segmented board-segment" role="group" aria-label="Ranking direction">
+                <button type="button" data-side="bullish" aria-pressed="true"><span class="up">↗</span> Bullish</button>
+                <button type="button" data-side="bearish" aria-pressed="false"><span class="down">↘</span> Bearish</button>
+                <button type="button" data-side="all" aria-pressed="false">All</button>
+              </div>
+              <div class="table-wrap scanner-table">
+                <table><thead><tr><th scope="col">#</th><th scope="col">Symbol</th><th scope="col" class="align-right">Move</th><th scope="col" class="align-right">Score</th></tr></thead><tbody id="board-rows"><tr><td colspan="4" class="empty-row">Loading the scanner…</td></tr></tbody></table>
+              </div>
+              <div class="panel-footer"><span id="board-count">—</span><span id="board-time" class="numeric">— IST</span></div>
+            </section>
+            <aside class="panel quote-panel" aria-label="Market list"><div class="quote-head"><h2>Market list</h2><button id="rail-search" class="rail-icon" aria-label="Search for a symbol" title="Search for a symbol">⌕</button></div>
+                <div class="list-tabs" role="group" aria-label="Quote list"><button data-list="market" aria-pressed="true">Market</button><button data-list="watch" aria-pressed="false">Watchlist</button></div>
+                <div class="quote-list-scroll"><table class="quote-table"><thead><tr><th>Symbol</th><th>Last ₹</th><th>Move %</th></tr></thead><tbody id="quote-list"></tbody></table></div>
+                <div class="instrument-details" id="quote-detail"></div>
+              </aside>
+            <div class="chart-stack">
+              <section class="panel chart-panel" aria-labelledby="chart-symbol">
+                <div class="chart-heading">
+                  <div class="chart-identity">
+                    <span class="symbol-icon" id="symbol-icon" aria-hidden="true">R</span>
+                    <div><h2 id="chart-symbol">RELIANCE</h2><p id="chart-name">Reliance Industries</p></div>
+                  </div>
+                  <div class="chart-quote"><strong id="chart-price">—</strong><small id="chart-change">—</small></div>
+                  <button class="button icon star" id="pin-symbol" type="button" title="Add symbol to watchlist" aria-pressed="false" aria-label="Add symbol to watchlist">☆</button>
+                </div>
+                <div class="chart-toolbar" aria-label="Chart controls">
+                  <button id="chart-find" class="tool-text" title="Find symbol (Ctrl K)" aria-label="Find chart symbol"><span data-icon="search"></span><b id="tool-symbol">Symbol</b></button>
+                  <select id="chart-interval" aria-label="Candle interval"></select>
+                  <select id="chart-style" aria-label="Chart style"></select>
+                  <button id="open-studies" class="tool-text"><span data-icon="studies"></span>Indicators</button>
+                  <button id="compare-symbol" class="tool-text"><span data-icon="compare"></span>Compare</button>
+                  <button id="chart-alert" class="tool-text"><span data-icon="bell"></span>Alert</button>
+                  <button id="chart-save" class="rail-icon" aria-label="Download chart PNG" title="Download chart PNG"><span data-icon="camera"></span></button>
+                  <button id="chart-expand" class="rail-icon" aria-label="Expand chart" title="Expand chart" aria-pressed="false"><span data-icon="expand"></span></button>
+                </div>
+                <div class="chart-body"><div class="draw-rail" id="draw-rail" aria-label="Drawing tools"></div>
+                  <div class="plot-stack">
+                    <div class="readout"><span id="ohlc-readout"></span></div>
+                    <div class="legend" id="study-legend"></div>
+                    <div class="plot">
+                      <canvas id="price-chart" tabindex="0" role="img" aria-label="Interactive price chart"></canvas>
+                      <span class="plot-message hidden" id="plot-message">No complete candles for this interval yet.</span>
+                      <div id="chart-tooltip" class="hidden"></div>
+                    </div>
+                    <div class="scale-bar"><div><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="chart-reset" title="Reset chart view">Fit</button></div><span>Asia/Kolkata <b>IST</b></span></div>
+                  </div>
+                </div>
+                <div class="timeline">
+                  <button class="button icon play" id="play" type="button" aria-label="Play replay">▷</button>
+                  <button class="button icon step" id="step-back" type="button" aria-label="Previous minute">‹</button>
+                  <button class="button icon step" id="step-forward" type="button" aria-label="Next minute">›</button>
+                  <div class="timeline-range"><div><span id="time-begin">09:15</span><strong id="time-cursor">13:20 IST</strong><span id="time-end">15:30</span></div><input type="range" id="timeline" min="1" max="375" value="245" aria-label="Replay minute"></div>
+                  <select id="play-speed" aria-label="Replay speed"><option value="1">1×</option><option value="5">5×</option><option value="15">15×</option></select>
+                  <button class="button subtle now" id="jump-end" type="button">Latest</button>
+                </div>
+              </section>
+              <section class="panel setup-strip" aria-label="Selected instrument and zone"><div id="research-tabs" class="list-tabs" role="group" aria-label="Chart research tools"><button type="button" data-lab="summary" aria-pressed="true">Symbol details</button><button type="button" data-lab="strategy" aria-pressed="false">Strategy tester</button><button type="button" data-lab="paper" aria-pressed="false">Paper trading</button></div>
+                <div id="setup-content"></div>
+                <div id="lab-content" class="hidden">
+                  <form id="strategy-controls" class="lab-form hidden"><strong>SMA crossover</strong><label>Fast bars<input name="fast" type="number" min="2" max="200" value="5" required></label><label>Slow bars<input name="slow" type="number" min="3" max="375" value="15" required></label><label>Fee (bps / side)<input name="cost" type="number" min="0" max="100" step="0.1" value="2" required></label><label>Slippage (bps / side)<input name="slip" type="number" min="0" max="100" step="0.1" value="1" required></label><button class="button" type="submit">Run test</button></form>
+                  <form id="paper-controls" class="lab-form hidden"><strong>Simulated order</strong><label>Shares<input name="qty" type="number" value="1" min="1" max="100000" required></label><button class="button up" type="submit" value="buy">Paper buy</button><button class="button down" type="submit" value="sell">Paper sell</button><button class="button subtle" type="button" id="paper-undo" disabled>Undo last ticket</button></form>
+                  <div id="lab-output" aria-live="polite"></div>
+                </div></section>
+            </div>
+          </div>
+          <div class="lower-grid">
+            <section class="panel secondary-panel" aria-labelledby="sector-heading"><div class="panel-heading"><div><h2 id="sector-heading">Sector flow</h2><p>Average move of fresh names from the open</p></div></div><div id="sector-list" class="sector-list"></div></section>
+            <section class="panel secondary-panel" aria-labelledby="distribution-heading"><div class="panel-heading"><div><h2 id="distribution-heading">Market distribution</h2><p>Each dot is one stock <span>·</span> Move from open</p></div></div><div class="distribution"><canvas id="breadth-chart" role="img" aria-label="Distribution of stock returns from the market open"></canvas></div></section>
+          </div>
+          <section class="panel secondary-panel hidden" id="replay-study"><div class="panel-heading"><div><h2>Zone study</h2><p>Observed formation, first touch, and invalidation across this session</p></div><button type="button" class="button" id="run-study">Run study</button></div><div id="study-result" class="study-result"></div></section>
+        </section>
+        <section id="subview" class="hidden" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="search-dialog" class="dialog">
+    <form method="dialog" class="dialog-top"><label class="sr-only" for="symbol-search">Search symbols</label><span aria-hidden="true">⌕</span><input autofocus id="symbol-search" placeholder="Search symbol, company, or sector"><button class="button icon" type="submit" value="cancel" aria-label="Close search">×</button></form>
+    <div id="search-results" class="search-results"></div>
+  </dialog>
+  <dialog id="studies-dialog" class="dialog information"><form method="dialog" class="dialog-top"><h2>Indicators and overlays</h2><button class="button icon" aria-label="Close indicators">×</button></form><div id="study-list"></div></dialog>
+  <dialog id="detail-dialog" class="dialog information">
+    <form method="dialog" class="dialog-top"><h2 id="detail-title">Scanner method</h2><button class="button icon" type="submit" value="cancel" aria-label="Close details">×</button></form>
+    <div id="detail-body" class="dialog-body"></div>
+  </dialog>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
